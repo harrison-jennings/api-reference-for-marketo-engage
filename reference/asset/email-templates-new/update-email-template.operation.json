@@ -33,7 +33,7 @@
           "Email Templates (New)"
         ],
         "summary": "Update Email Template",
-        "description": "Updates an existing email template. Required Permissions: Read-Write Assets, Access Design Studio, Edit Email Template.",
+        "description": "Updates an existing email template. Required Permissions: Read-Write Assets in the email template's workspace.",
         "operationId": "updateContentUsingPOST_emailtemplate",
         "consumes": [
           "application/json"
@@ -42,13 +42,6 @@
           "application/json"
         ],
         "parameters": [
-          {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "x-app-type",
             "in": "header",

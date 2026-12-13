@@ -6,7 +6,7 @@
   "summary": {
     "specifications": 5,
     "operations": 388,
-    "models": 459,
+    "models": 461,
     "warnings": 0
   },
   "specifications": [
@@ -19,7 +19,7 @@
       "format": "Swagger 2.0",
       "groups": 23,
       "operations": 220,
-      "models": 255,
+      "models": 256,
       "warnings": 0
     },
     {
@@ -55,7 +55,7 @@
       "format": "Swagger 2.0",
       "groups": 19,
       "operations": 147,
-      "models": 175,
+      "models": 176,
       "warnings": 0
     },
     {

@@ -33,7 +33,7 @@
           "Emails (New)"
         ],
         "summary": "Get Email Used By",
-        "description": "Returns a list of assets that reference the specified email. Required Permissions: Read-Only Assets, Access Design Studio.",
+        "description": "Returns a list of assets that reference the specified email. Required Permissions: Read-Only Assets or Read-Write Assets.",
         "operationId": "getContentUsedByUsingPOST_email",
         "consumes": [
           "application/json"
@@ -42,13 +42,6 @@
           "application/json"
         ],
         "parameters": [
-          {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "x-app-type",
             "in": "header",

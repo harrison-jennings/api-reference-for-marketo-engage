@@ -8,15 +8,25 @@
 |---|---|:---:|---|---|
 | `name` | string | Yes |  |  |
 | `description` | string | No |  |  |
+| `appData` | [`CloneAppDataDTO`](./cloneappdatadto.md) | Yes |  |  |
 
 ## Generated example
 
 ```json
 {
   "name": "Example name",
-  "description": "string"
+  "description": "string",
+  "appData": {
+    "folderId": "123",
+    "programId": "123",
+    "workspaceId": "123"
+  }
 }
 ```
+
+## Referenced models
+
+- [`CloneAppDataDTO`](./cloneappdatadto.md)
 
 ## Source
 

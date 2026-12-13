@@ -33,7 +33,7 @@
           "Fragments (New)"
         ],
         "summary": "Bulk Delete Fragments",
-        "description": "Deletes multiple fragments by their IDs in a single request. Maximum 20 assets per request. Required Permissions: Read-Write Assets, Access Design Studio, Delete Snippet.",
+        "description": "Deletes multiple fragments by their IDs in a single request. Maximum 20 assets per request. Required Permissions: Read-Write Assets in the workspace of each fragment.",
         "operationId": "bulkDeleteUsingPOST_fragment",
         "consumes": [
           "application/json"
@@ -43,18 +43,14 @@
         ],
         "parameters": [
           {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
-          {
             "name": "x-app-type",
             "in": "header",
             "description": "Application type header",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "marketo"
+            ]
           },
           {
             "in": "body",

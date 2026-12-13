@@ -31,19 +31,12 @@
           "Emails (New)"
         ],
         "summary": "List Emails",
-        "description": "Filters and lists email assets by the given criteria. Required Permissions: Read-Only Assets, Access Design Studio, Access Email.\n\nNote: The totalItems value in the response includes A/B test variants in its count; however, the A/B test variant emails themselves are not returned in the result.",
+        "description": "Filters and lists email assets by the given criteria. Required Permissions: Read-Only Assets or Read-Write Assets in the requested workspace (or in the workspace of folderId, when provided).\n\nNote: The totalItems value in the response includes A/B test variants in its count; however, the A/B test variant emails themselves are not returned in the result.",
         "operationId": "filterContentUsingGET_email",
         "produces": [
           "application/json"
         ],
         "parameters": [
-          {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "x-app-type",
             "in": "header",

@@ -33,7 +33,7 @@
           "Fragments (New)"
         ],
         "summary": "Clone Fragment",
-        "description": "Clones an existing fragment. Required Permissions: Read-Write Assets, Access Design Studio, Edit Snippet.",
+        "description": "Clones an existing fragment. Required Permissions: Read-Write Assets in both the source fragment's workspace and the destination workspace.",
         "operationId": "cloneContentUsingPOST_fragment",
         "consumes": [
           "application/json"
@@ -42,13 +42,6 @@
           "application/json"
         ],
         "parameters": [
-          {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "x-app-type",
             "in": "header",
@@ -118,6 +111,25 @@
       },
       "title": "AssociatedStateDTO"
     },
+    "CloneAppDataDTO": {
+      "type": "object",
+      "description": "Destination of the cloned asset. Must include at least one of folderId or workspaceId (or, for emails, programId). When workspaceId is provided together with folderId or programId, it must match the workspace of that folder or program.",
+      "properties": {
+        "folderId": {
+          "type": "string",
+          "description": "Destination folder id."
+        },
+        "programId": {
+          "type": "string",
+          "description": "Destination program id. Applies to emails only."
+        },
+        "workspaceId": {
+          "type": "string",
+          "description": "Destination workspace id."
+        }
+      },
+      "title": "CloneAppDataDTO"
+    },
     "CloneAssetRequest": {
       "type": "object",
       "required": [
@@ -137,7 +149,8 @@
     "CloneNewAsset": {
       "type": "object",
       "required": [
-        "name"
+        "name",
+        "appData"
       ],
       "properties": {
         "name": {
@@ -145,6 +158,9 @@
         },
         "description": {
           "type": "string"
+        },
+        "appData": {
+          "$ref": "#/definitions/CloneAppDataDTO"
         }
       },
       "title": "CloneNewAsset"

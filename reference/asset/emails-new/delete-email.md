@@ -5,7 +5,7 @@
 **Tag:** Emails (New)  
 **Operation ID:** `deleteContentUsingPOST_email`  
 
-Deletes an email asset by its ID. Required Permissions: Read-Write Assets, Access Design Studio, Delete Email.
+Deletes an email asset by its ID. Required Permissions: Read-Write Assets in the email's workspace.
 
 ## Formats
 
@@ -20,12 +20,6 @@ Deletes an email asset by its ID. Required Permissions: Read-Write Assets, Acces
 |---|---|:---:|---|---|
 | `id` | string | Yes | id |  |
 
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
-
 ### Header parameters
 
 | Name | Type | Required | Description | Constraints |
@@ -35,7 +29,7 @@ Deletes an email asset by its ID. Required Permissions: Read-Write Assets, Acces
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/email/{{id}}/delete?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/email/{{id}}/delete
 x-app-type: marketo
 Accept: application/json
 ```

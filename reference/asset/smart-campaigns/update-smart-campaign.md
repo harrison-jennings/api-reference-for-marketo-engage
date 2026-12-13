@@ -33,7 +33,15 @@ updateSmartCampaignRequest
 ```json
 {
   "description": "string",
-  "name": "Example name"
+  "folder": {
+    "id": 123,
+    "type": "Folder"
+  },
+  "maxMembers": 123,
+  "name": "Example name",
+  "qualificationRuleInterval": "string",
+  "qualificationRuleType": "once",
+  "qualificationRuleUnit": "hour"
 }
 ```
 
@@ -50,7 +58,15 @@ Accept: application/json
 
 {
   "description": "string",
-  "name": "Example name"
+  "folder": {
+    "id": 123,
+    "type": "Folder"
+  },
+  "maxMembers": 123,
+  "name": "Example name",
+  "qualificationRuleInterval": "string",
+  "qualificationRuleType": "once",
+  "qualificationRuleUnit": "hour"
 }
 ```
 

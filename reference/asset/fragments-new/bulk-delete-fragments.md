@@ -5,7 +5,7 @@
 **Tag:** Fragments (New)  
 **Operation ID:** `bulkDeleteUsingPOST_fragment`  
 
-Deletes multiple fragments by their IDs in a single request. Maximum 20 assets per request. Required Permissions: Read-Write Assets, Access Design Studio, Delete Snippet.
+Deletes multiple fragments by their IDs in a single request. Maximum 20 assets per request. Required Permissions: Read-Write Assets in the workspace of each fragment.
 
 ## Formats
 
@@ -14,17 +14,11 @@ Deletes multiple fragments by their IDs in a single request. Maximum 20 assets p
 
 ## Request
 
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
-
 ### Header parameters
 
 | Name | Type | Required | Description | Constraints |
 |---|---|:---:|---|---|
-| `x-app-type` | string | Yes | Application type header |  |
+| `x-app-type` | string | Yes | Application type header | enum: marketo |
 
 ### Request body
 
@@ -52,8 +46,8 @@ bulkDeleteRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/fragment/bulk/delete?access_token={{access_token}}
-x-app-type: {{x-app-type}}
+POST {{base_url}}/rest/asset/v2/fragment/bulk/delete
+x-app-type: marketo
 Content-Type: application/json
 Accept: application/json
 

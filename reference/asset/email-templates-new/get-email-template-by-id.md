@@ -5,7 +5,7 @@
 **Tag:** Email Templates (New)  
 **Operation ID:** `getContentUsingGET_emailtemplate`  
 
-Retrieves an email template by its ID. Required Permissions: Read-Only Assets, Access Design Studio, Access Email Template.
+Retrieves an email template by its ID. Required Permissions: Read-Only Assets or Read-Write Assets in the email template's workspace.
 
 ## Formats
 
@@ -20,12 +20,6 @@ Retrieves an email template by its ID. Required Permissions: Read-Only Assets, A
 |---|---|:---:|---|---|
 | `id` | string | Yes | id |  |
 
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
-
 ### Header parameters
 
 | Name | Type | Required | Description | Constraints |
@@ -35,7 +29,7 @@ Retrieves an email template by its ID. Required Permissions: Read-Only Assets, A
 ### Example request
 
 ```http
-GET {{base_url}}/rest/asset/v2/emailtemplate/{{id}}?access_token={{access_token}}
+GET {{base_url}}/rest/asset/v2/emailtemplate/{{id}}
 x-app-type: marketo
 Accept: application/json
 ```

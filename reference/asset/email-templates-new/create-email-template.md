@@ -5,7 +5,7 @@
 **Tag:** Email Templates (New)  
 **Operation ID:** `createContentUsingPOST_emailtemplate`  
 
-Creates a new email template. Required Permissions: Read-Write Assets, Access Design Studio, Edit Email Template.
+Creates a new email template. Required Permissions: Read-Write Assets in the destination workspace.
 
 ## Formats
 
@@ -13,12 +13,6 @@ Creates a new email template. Required Permissions: Read-Write Assets, Access De
 - **Response:** `application/json`
 
 ## Request
-
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
 
 ### Header parameters
 
@@ -67,7 +61,7 @@ createEmailTemplateRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/emailtemplate?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/emailtemplate
 x-app-type: marketo
 Content-Type: application/json
 Accept: application/json

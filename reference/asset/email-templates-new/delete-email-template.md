@@ -5,7 +5,7 @@
 **Tag:** Email Templates (New)  
 **Operation ID:** `deleteContentUsingPOST_emailtemplate`  
 
-Deletes an email template by its ID. Required Permissions: Read-Write Assets, Access Design Studio, Delete Email Template.
+Deletes an email template by its ID. Required Permissions: Read-Write Assets in the email template's workspace.
 
 ## Formats
 
@@ -20,12 +20,6 @@ Deletes an email template by its ID. Required Permissions: Read-Write Assets, Ac
 |---|---|:---:|---|---|
 | `id` | string | Yes | id |  |
 
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
-
 ### Header parameters
 
 | Name | Type | Required | Description | Constraints |
@@ -35,7 +29,7 @@ Deletes an email template by its ID. Required Permissions: Read-Write Assets, Ac
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/emailtemplate/{{id}}/delete?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/emailtemplate/{{id}}/delete
 x-app-type: marketo
 Accept: application/json
 ```

@@ -30,25 +30,14 @@ customActivityRequest
     {
       "activityDate": "string",
       "activityTypeId": 123,
-      "apiName": "Example name",
       "attributes": [
         {
           "apiName": "Example name",
-          "name": "Example name",
-          "value": {}
+          "value": "string"
         }
       ],
-      "errors": [
-        {
-          "code": "string",
-          "message": "string"
-        }
-      ],
-      "id": 123,
       "leadId": 123,
-      "marketoGUID": "123",
-      "primaryAttributeValue": "string",
-      "status": "created"
+      "primaryAttributeValue": "string"
     }
   ]
 }
@@ -70,25 +59,14 @@ Accept: application/json
     {
       "activityDate": "string",
       "activityTypeId": 123,
-      "apiName": "Example name",
       "attributes": [
         {
           "apiName": "Example name",
-          "name": "Example name",
-          "value": {}
+          "value": "string"
         }
       ],
-      "errors": [
-        {
-          "code": "string",
-          "message": "string"
-        }
-      ],
-      "id": 123,
       "leadId": 123,
-      "marketoGUID": "123",
-      "primaryAttributeValue": "string",
-      "status": "created"
+      "primaryAttributeValue": "string"
     }
   ]
 }
