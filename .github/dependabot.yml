@@ -1,0 +1,31 @@
+# Version updates. Security updates are enabled in the repository settings and
+# run separately from this schedule.
+#
+# scripts/postman-runtime/ is left out on purpose: it's test-only, and its
+# versions and overrides are managed by hand.
+version: 2
+updates:
+  # Actions stay pinned to commit SHAs; Dependabot updates the SHA and the
+  # version comment together. All updates, majors included, share one PR.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  # Minor and patch updates share one PR. Each major update gets its own PR,
+  # so a breaking release doesn't hold up the rest.
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: monthly
+    groups:
+      web:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
