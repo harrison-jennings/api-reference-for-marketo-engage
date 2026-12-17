@@ -33,7 +33,7 @@
           "Emails (New)"
         ],
         "summary": "Bulk Get Emails Used By",
-        "description": "Returns, for each of the specified emails, whether it is used and the number of places it is used (count) — not the referencing assets themselves. Maximum 50 assets per request. Required Permissions: Read-Only Assets, Access Design Studio.",
+        "description": "Returns, for each of the specified emails, whether it is used and the number of places it is used (count) — not the referencing assets themselves. Maximum 50 assets per request. Required Permissions: Read-Only Assets or Read-Write Assets.",
         "operationId": "bulkUsedByUsingPOST_email",
         "consumes": [
           "application/json"
@@ -43,18 +43,14 @@
         ],
         "parameters": [
           {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
-          {
             "name": "x-app-type",
             "in": "header",
             "description": "Application type header",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "marketo"
+            ]
           },
           {
             "in": "body",

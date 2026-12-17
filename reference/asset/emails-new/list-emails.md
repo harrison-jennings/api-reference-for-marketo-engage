@@ -5,7 +5,7 @@
 **Tag:** Emails (New)  
 **Operation ID:** `filterContentUsingGET_email`  
 
-Filters and lists email assets by the given criteria. Required Permissions: Read-Only Assets, Access Design Studio, Access Email.
+Filters and lists email assets by the given criteria. Required Permissions: Read-Only Assets or Read-Write Assets in the requested workspace (or in the workspace of folderId, when provided).
 
 Note: The totalItems value in the response includes A/B test variants in its count; however, the A/B test variant emails themselves are not returned in the result.
 
@@ -20,7 +20,6 @@ Note: The totalItems value in the response includes A/B test variants in its cou
 
 | Name | Type | Required | Description | Constraints |
 |---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
 | `workspaceId` | string | Yes |  |  |
 | `folderId` | string | No |  |  |
 | `folderType` | string | No |  | enum: Folder, Program |
@@ -50,7 +49,7 @@ Note: The totalItems value in the response includes A/B test variants in its cou
 ### Example request
 
 ```http
-GET {{base_url}}/rest/asset/v2/email/filter?access_token={{access_token}}&workspaceId={{workspaceId}}&folderId={{folderId}}&folderType=Folder&status={{status}}&pageIndex={{pageIndex}}&pageSize={{pageSize}}&createdAtEnd={{createdAtEnd}}&createdAtStart={{createdAtStart}}&modifiedAtStart={{modifiedAtStart}}&modifiedAtEnd={{modifiedAtEnd}}&name={{name}}&sortKey={{sortKey}}&sortOrder=ASC&isCreatedByMe={{isCreatedByMe}}&isModifiedByMe={{isModifiedByMe}}&templateId={{templateId}}&scriptEngine={{scriptEngine}}&isValueNonNullable={{isValueNonNullable}}&includeArchived={{includeArchived}}
+GET {{base_url}}/rest/asset/v2/email/filter?workspaceId={{workspaceId}}&folderId={{folderId}}&folderType=Folder&status={{status}}&pageIndex={{pageIndex}}&pageSize={{pageSize}}&createdAtEnd={{createdAtEnd}}&createdAtStart={{createdAtStart}}&modifiedAtStart={{modifiedAtStart}}&modifiedAtEnd={{modifiedAtEnd}}&name={{name}}&sortKey={{sortKey}}&sortOrder=ASC&isCreatedByMe={{isCreatedByMe}}&isModifiedByMe={{isModifiedByMe}}&templateId={{templateId}}&scriptEngine={{scriptEngine}}&isValueNonNullable={{isValueNonNullable}}&includeArchived={{includeArchived}}
 x-app-type: marketo
 Accept: application/json
 ```

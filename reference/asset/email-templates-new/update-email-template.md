@@ -5,7 +5,7 @@
 **Tag:** Email Templates (New)  
 **Operation ID:** `updateContentUsingPOST_emailtemplate`  
 
-Updates an existing email template. Required Permissions: Read-Write Assets, Access Design Studio, Edit Email Template.
+Updates an existing email template. Required Permissions: Read-Write Assets in the email template's workspace.
 
 ## Formats
 
@@ -19,12 +19,6 @@ Updates an existing email template. Required Permissions: Read-Write Assets, Acc
 | Name | Type | Required | Description | Constraints |
 |---|---|:---:|---|---|
 | `id` | string | Yes | id |  |
-
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
 
 ### Header parameters
 
@@ -68,7 +62,7 @@ updateEmailTemplateRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/emailtemplate/{{id}}/update?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/emailtemplate/{{id}}/update
 x-app-type: marketo
 Content-Type: application/json
 Accept: application/json

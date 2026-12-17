@@ -17,6 +17,7 @@
 | [BulkUsedByResponse](bulkusedbyresponse.md) | `object` |
 | [ChannelProgression](channelprogression.md) | `object` |
 | [ChannelResponse](channelresponse.md) | `object` |
+| [CloneAppDataDTO](cloneappdatadto.md) | `object` |
 | [CloneAssetRequest](cloneassetrequest.md) | `object` |
 | [CloneEmailRequest](cloneemailrequest.md) | `object` |
 | [CloneEmailTemplateRequest](cloneemailtemplaterequest.md) | `object` |

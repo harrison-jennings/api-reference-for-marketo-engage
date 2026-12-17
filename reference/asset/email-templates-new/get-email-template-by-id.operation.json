@@ -31,19 +31,12 @@
           "Email Templates (New)"
         ],
         "summary": "Get Email Template by Id",
-        "description": "Retrieves an email template by its ID. Required Permissions: Read-Only Assets, Access Design Studio, Access Email Template.",
+        "description": "Retrieves an email template by its ID. Required Permissions: Read-Only Assets or Read-Write Assets in the email template's workspace.",
         "operationId": "getContentUsingGET_emailtemplate",
         "produces": [
           "application/json"
         ],
         "parameters": [
-          {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "x-app-type",
             "in": "header",

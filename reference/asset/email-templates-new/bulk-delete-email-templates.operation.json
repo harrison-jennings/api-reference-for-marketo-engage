@@ -33,7 +33,7 @@
           "Email Templates (New)"
         ],
         "summary": "Bulk Delete Email Templates",
-        "description": "Deletes multiple email templates by their IDs in a single request. Maximum 20 assets per request. Required Permissions: Read-Write Assets, Access Design Studio, Delete Email Template.",
+        "description": "Deletes multiple email templates by their IDs in a single request. Maximum 20 assets per request. Required Permissions: Read-Write Assets in the workspace of each email template.",
         "operationId": "bulkDeleteUsingPOST_emailtemplate",
         "consumes": [
           "application/json"
@@ -43,18 +43,14 @@
         ],
         "parameters": [
           {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
-          {
             "name": "x-app-type",
             "in": "header",
             "description": "Application type header",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "marketo"
+            ]
           },
           {
             "in": "body",

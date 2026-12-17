@@ -31,19 +31,12 @@
           "Fragments (New)"
         ],
         "summary": "List Fragments",
-        "description": "Filters and lists fragments by the given criteria. Required Permissions: Read-Only Assets, Access Design Studio, Access Snippet.",
+        "description": "Filters and lists fragments by the given criteria. Required Permissions: Read-Only Assets or Read-Write Assets in the requested workspace (or in the workspace of folderId, when provided).",
         "operationId": "filterContentUsingGET_fragment",
         "produces": [
           "application/json"
         ],
         "parameters": [
-          {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "x-app-type",
             "in": "header",

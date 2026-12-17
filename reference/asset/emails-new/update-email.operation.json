@@ -33,7 +33,7 @@
           "Emails (New)"
         ],
         "summary": "Update Email",
-        "description": "Updates an existing email asset. Required Permissions: Read-Write Assets, Access Design Studio, Edit Email.",
+        "description": "Updates an existing email asset. Required Permissions: Read-Write Assets in the email's workspace.",
         "operationId": "updateContentUsingPOST_email",
         "consumes": [
           "application/json"
@@ -42,13 +42,6 @@
           "application/json"
         ],
         "parameters": [
-          {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "x-app-type",
             "in": "header",

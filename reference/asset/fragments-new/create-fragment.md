@@ -5,7 +5,7 @@
 **Tag:** Fragments (New)  
 **Operation ID:** `createContentUsingPOST_fragment`  
 
-Creates a new fragment. Required Permissions: Read-Write Assets, Access Design Studio, Edit Snippet.
+Creates a new fragment. Required Permissions: Read-Write Assets in the destination workspace.
 
 ## Formats
 
@@ -13,12 +13,6 @@ Creates a new fragment. Required Permissions: Read-Write Assets, Access Design S
 - **Response:** `application/json`
 
 ## Request
-
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
 
 ### Header parameters
 
@@ -74,7 +68,7 @@ createFragmentRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/fragment?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/fragment
 x-app-type: marketo
 Content-Type: application/json
 Accept: application/json

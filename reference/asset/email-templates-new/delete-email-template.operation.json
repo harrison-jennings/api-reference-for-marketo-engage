@@ -33,7 +33,7 @@
           "Email Templates (New)"
         ],
         "summary": "Delete Email Template",
-        "description": "Deletes an email template by its ID. Required Permissions: Read-Write Assets, Access Design Studio, Delete Email Template.",
+        "description": "Deletes an email template by its ID. Required Permissions: Read-Write Assets in the email template's workspace.",
         "operationId": "deleteContentUsingPOST_emailtemplate",
         "consumes": [
           "application/json"
@@ -42,13 +42,6 @@
           "application/json"
         ],
         "parameters": [
-          {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "x-app-type",
             "in": "header",
