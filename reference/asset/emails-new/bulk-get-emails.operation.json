@@ -33,7 +33,7 @@
           "Emails (New)"
         ],
         "summary": "Bulk Get Emails",
-        "description": "Retrieves multiple email assets by their IDs in a single request; each asset is returned in full, including its content. Maximum 20 assets per request. Required Permissions: Read-Only Assets, Access Design Studio, Access Email.",
+        "description": "Retrieves multiple email assets by their IDs in a single request; each asset is returned in full, including its content. Maximum 20 assets per request. Required Permissions: Read-Only Assets or Read-Write Assets in the workspace of each email.",
         "operationId": "bulkGetUsingPOST_email",
         "consumes": [
           "application/json"
@@ -43,18 +43,14 @@
         ],
         "parameters": [
           {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
-          {
             "name": "x-app-type",
             "in": "header",
             "description": "Application type header",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "marketo"
+            ]
           },
           {
             "in": "body",

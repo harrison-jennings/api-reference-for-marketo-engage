@@ -6,7 +6,7 @@
 
 | Property | Type | Required | Description | Constraints |
 |---|---|:---:|---|---|
-| `input` | array of [`CustomActivity`](./customactivity.md) | Yes | List of custom activities to insert |  |
+| `input` | array of [`CustomActivityInput`](./customactivityinput.md) | Yes | List of custom activities to insert |  |
 
 ## Generated example
 
@@ -16,25 +16,14 @@
     {
       "activityDate": "string",
       "activityTypeId": 123,
-      "apiName": "Example name",
       "attributes": [
         {
           "apiName": "Example name",
-          "name": "Example name",
-          "value": {}
+          "value": "string"
         }
       ],
-      "errors": [
-        {
-          "code": "string",
-          "message": "string"
-        }
-      ],
-      "id": 123,
       "leadId": 123,
-      "marketoGUID": "123",
-      "primaryAttributeValue": "string",
-      "status": "created"
+      "primaryAttributeValue": "string"
     }
   ]
 }
@@ -42,7 +31,7 @@
 
 ## Referenced models
 
-- [`CustomActivity`](./customactivity.md)
+- [`CustomActivityInput`](./customactivityinput.md)
 
 ## Source
 

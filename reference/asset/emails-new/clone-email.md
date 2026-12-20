@@ -5,7 +5,7 @@
 **Tag:** Emails (New)  
 **Operation ID:** `cloneContentUsingPOST_email`  
 
-Clones an existing email asset. Required Permissions: Read-Write Assets, Access Design Studio, Edit Email.
+Clones an existing email asset. Required Permissions: Read-Write Assets in both the source email's workspace and the destination workspace.
 
 ## Formats
 
@@ -13,12 +13,6 @@ Clones an existing email asset. Required Permissions: Read-Write Assets, Access 
 - **Response:** `application/json`
 
 ## Request
-
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
 
 ### Header parameters
 
@@ -41,7 +35,12 @@ cloneAssetRequest
   "assetId": "123",
   "newAsset": {
     "name": "Example name",
-    "description": "string"
+    "description": "string",
+    "appData": {
+      "folderId": "123",
+      "programId": "123",
+      "workspaceId": "123"
+    }
   }
 }
 ```
@@ -53,7 +52,7 @@ cloneAssetRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/email/clone?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/email/clone
 x-app-type: marketo
 Content-Type: application/json
 Accept: application/json
@@ -62,7 +61,12 @@ Accept: application/json
   "assetId": "123",
   "newAsset": {
     "name": "Example name",
-    "description": "string"
+    "description": "string",
+    "appData": {
+      "folderId": "123",
+      "programId": "123",
+      "workspaceId": "123"
+    }
   }
 }
 ```

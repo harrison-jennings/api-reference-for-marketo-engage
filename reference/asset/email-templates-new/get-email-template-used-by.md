@@ -5,7 +5,7 @@
 **Tag:** Email Templates (New)  
 **Operation ID:** `getContentUsedByUsingPOST_emailtemplate`  
 
-Returns a list of assets that reference the specified email template. Required Permissions: Read-Only Assets, Access Design Studio.
+Returns a list of assets that reference the specified email template. Required Permissions: Read-Only Assets or Read-Write Assets.
 
 ## Formats
 
@@ -13,12 +13,6 @@ Returns a list of assets that reference the specified email template. Required P
 - **Response:** `application/json`
 
 ## Request
-
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
 
 ### Header parameters
 
@@ -52,7 +46,7 @@ usedByRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/emailtemplate/usedby?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/emailtemplate/usedby
 x-app-type: marketo
 Content-Type: application/json
 Accept: application/json

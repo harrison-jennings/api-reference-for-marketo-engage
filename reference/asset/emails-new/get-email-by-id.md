@@ -5,7 +5,7 @@
 **Tag:** Emails (New)  
 **Operation ID:** `getContentUsingGET_email`  
 
-Retrieves an email asset by its ID. Required Permissions: Read-Only Assets, Access Design Studio, Access Email.
+Retrieves an email asset by its ID. Required Permissions: Read-Only Assets or Read-Write Assets in the email's workspace.
 
 ## Formats
 
@@ -20,12 +20,6 @@ Retrieves an email asset by its ID. Required Permissions: Read-Only Assets, Acce
 |---|---|:---:|---|---|
 | `id` | string | Yes | id |  |
 
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
-
 ### Header parameters
 
 | Name | Type | Required | Description | Constraints |
@@ -35,7 +29,7 @@ Retrieves an email asset by its ID. Required Permissions: Read-Only Assets, Acce
 ### Example request
 
 ```http
-GET {{base_url}}/rest/asset/v2/email/{{id}}?access_token={{access_token}}
+GET {{base_url}}/rest/asset/v2/email/{{id}}
 x-app-type: marketo
 Accept: application/json
 ```

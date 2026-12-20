@@ -5,7 +5,7 @@
 **Tag:** Fragments (New)  
 **Operation ID:** `bulkUsedByUsingPOST_fragment`  
 
-Returns, for each of the specified fragments, whether it is used and the number of places it is used (count) — not the referencing assets themselves. Maximum 50 assets per request. Required Permissions: Read-Only Assets, Access Design Studio.
+Returns, for each of the specified fragments, whether it is used and the number of places it is used (count) — not the referencing assets themselves. Maximum 50 assets per request. Required Permissions: Read-Only Assets or Read-Write Assets.
 
 ## Formats
 
@@ -14,17 +14,11 @@ Returns, for each of the specified fragments, whether it is used and the number 
 
 ## Request
 
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
-
 ### Header parameters
 
 | Name | Type | Required | Description | Constraints |
 |---|---|:---:|---|---|
-| `x-app-type` | string | Yes | Application type header |  |
+| `x-app-type` | string | Yes | Application type header | enum: marketo |
 
 ### Request body
 
@@ -51,8 +45,8 @@ bulkUsedByRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/fragment/bulk/usedby?access_token={{access_token}}
-x-app-type: {{x-app-type}}
+POST {{base_url}}/rest/asset/v2/fragment/bulk/usedby
+x-app-type: marketo
 Content-Type: application/json
 Accept: application/json
 

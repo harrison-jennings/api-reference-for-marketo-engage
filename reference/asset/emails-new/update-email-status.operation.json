@@ -33,7 +33,7 @@
           "Emails (New)"
         ],
         "summary": "Update Email Status",
-        "description": "Performs a state transition on an email. Required Permissions: Read-Write Assets, Access Design Studio, Approve Email.",
+        "description": "Performs a state transition on an email. Required Permissions: Read-Write Assets in the email's workspace.",
         "operationId": "stateTransitionUsingPOST_email",
         "consumes": [
           "application/json"
@@ -42,13 +42,6 @@
           "application/json"
         ],
         "parameters": [
-          {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "x-app-type",
             "in": "header",

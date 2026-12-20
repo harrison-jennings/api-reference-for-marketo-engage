@@ -5,7 +5,7 @@
 **Tag:** Emails (New)  
 **Operation ID:** `bulkGetUsingPOST_email`  
 
-Retrieves multiple email assets by their IDs in a single request; each asset is returned in full, including its content. Maximum 20 assets per request. Required Permissions: Read-Only Assets, Access Design Studio, Access Email.
+Retrieves multiple email assets by their IDs in a single request; each asset is returned in full, including its content. Maximum 20 assets per request. Required Permissions: Read-Only Assets or Read-Write Assets in the workspace of each email.
 
 ## Formats
 
@@ -14,17 +14,11 @@ Retrieves multiple email assets by their IDs in a single request; each asset is 
 
 ## Request
 
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
-
 ### Header parameters
 
 | Name | Type | Required | Description | Constraints |
 |---|---|:---:|---|---|
-| `x-app-type` | string | Yes | Application type header |  |
+| `x-app-type` | string | Yes | Application type header | enum: marketo |
 
 ### Request body
 
@@ -51,8 +45,8 @@ bulkGetRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/email/bulk/get?access_token={{access_token}}
-x-app-type: {{x-app-type}}
+POST {{base_url}}/rest/asset/v2/email/bulk/get
+x-app-type: marketo
 Content-Type: application/json
 Accept: application/json
 

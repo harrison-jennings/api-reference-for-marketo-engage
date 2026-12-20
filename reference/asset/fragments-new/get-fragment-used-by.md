@@ -5,7 +5,7 @@
 **Tag:** Fragments (New)  
 **Operation ID:** `getContentUsedByUsingPOST_fragment`  
 
-Returns a list of assets that reference the specified fragment. Required Permissions: Read-Only Assets, Access Design Studio.
+Returns a list of assets that reference the specified fragment. Required Permissions: Read-Only Assets or Read-Write Assets.
 
 ## Formats
 
@@ -13,12 +13,6 @@ Returns a list of assets that reference the specified fragment. Required Permiss
 - **Response:** `application/json`
 
 ## Request
-
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
 
 ### Header parameters
 
@@ -52,7 +46,7 @@ usedByRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/fragment/usedby?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/fragment/usedby
 x-app-type: marketo
 Content-Type: application/json
 Accept: application/json

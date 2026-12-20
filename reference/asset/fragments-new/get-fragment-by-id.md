@@ -5,7 +5,7 @@
 **Tag:** Fragments (New)  
 **Operation ID:** `getContentUsingGET_fragment`  
 
-Retrieves a fragment by its ID. Required Permissions: Read-Only Assets, Access Design Studio, Access Snippet.
+Retrieves a fragment by its ID. Required Permissions: Read-Only Assets or Read-Write Assets in the fragment's workspace.
 
 ## Formats
 
@@ -20,12 +20,6 @@ Retrieves a fragment by its ID. Required Permissions: Read-Only Assets, Access D
 |---|---|:---:|---|---|
 | `id` | string | Yes | id |  |
 
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
-
 ### Header parameters
 
 | Name | Type | Required | Description | Constraints |
@@ -35,7 +29,7 @@ Retrieves a fragment by its ID. Required Permissions: Read-Only Assets, Access D
 ### Example request
 
 ```http
-GET {{base_url}}/rest/asset/v2/fragment/{{id}}?access_token={{access_token}}
+GET {{base_url}}/rest/asset/v2/fragment/{{id}}
 x-app-type: marketo
 Accept: application/json
 ```

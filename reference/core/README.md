@@ -7,7 +7,7 @@ Marketo Engage Rest API
 Generated from [`swagger-mapi.json`](https://raw.githubusercontent.com/AdobeDocs/marketo-apis/main/static/swagger-mapi.json).
 
 - Operations: **147**
-- Models: **175**
+- Models: **176**
 
 ## Endpoint groups
 

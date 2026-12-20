@@ -5,7 +5,7 @@
 **Tag:** Fragments (New)  
 **Operation ID:** `deleteContentUsingPOST_fragment`  
 
-Deletes a fragment by its ID. Required Permissions: Read-Write Assets, Access Design Studio, Delete Snippet.
+Deletes a fragment by its ID. Required Permissions: Read-Write Assets in the fragment's workspace.
 
 ## Formats
 
@@ -20,12 +20,6 @@ Deletes a fragment by its ID. Required Permissions: Read-Write Assets, Access De
 |---|---|:---:|---|---|
 | `id` | string | Yes | id |  |
 
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
-
 ### Header parameters
 
 | Name | Type | Required | Description | Constraints |
@@ -35,7 +29,7 @@ Deletes a fragment by its ID. Required Permissions: Read-Write Assets, Access De
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/fragment/{{id}}/delete?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/fragment/{{id}}/delete
 x-app-type: marketo
 Accept: application/json
 ```

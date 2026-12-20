@@ -18,6 +18,7 @@
 | [CreateLeadField](createleadfield.md) | `object` |
 | [CreateLeadFieldRequest](createleadfieldrequest.md) | `object` |
 | [CustomActivity](customactivity.md) | `object` |
+| [CustomActivityInput](customactivityinput.md) | `object` |
 | [CustomActivityRequest](customactivityrequest.md) | `object` |
 | [CustomActivityType](customactivitytype.md) | `object` |
 | [CustomActivityTypeAttribute](customactivitytypeattribute.md) | `object` |

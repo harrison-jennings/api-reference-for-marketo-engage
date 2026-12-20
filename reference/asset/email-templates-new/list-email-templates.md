@@ -5,7 +5,7 @@
 **Tag:** Email Templates (New)  
 **Operation ID:** `filterContentUsingGET_emailtemplate`  
 
-Filters and lists email templates by the given criteria. Required Permissions: Read-Only Assets, Access Design Studio, Access Email Template.
+Filters and lists email templates by the given criteria. Required Permissions: Read-Only Assets or Read-Write Assets in the requested workspace (or in the workspace of folderId, when provided).
 
 ## Formats
 
@@ -18,7 +18,6 @@ Filters and lists email templates by the given criteria. Required Permissions: R
 
 | Name | Type | Required | Description | Constraints |
 |---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
 | `workspaceId` | string | Yes |  |  |
 | `folderId` | string | No |  |  |
 | `folderType` | string | No |  | enum: Folder, Program |
@@ -47,7 +46,7 @@ Filters and lists email templates by the given criteria. Required Permissions: R
 ### Example request
 
 ```http
-GET {{base_url}}/rest/asset/v2/emailtemplate/filter?access_token={{access_token}}&workspaceId={{workspaceId}}&folderId={{folderId}}&folderType=Folder&status={{status}}&pageIndex={{pageIndex}}&pageSize={{pageSize}}&createdAtEnd={{createdAtEnd}}&createdAtStart={{createdAtStart}}&modifiedAtStart={{modifiedAtStart}}&modifiedAtEnd={{modifiedAtEnd}}&name={{name}}&sortKey={{sortKey}}&sortOrder=ASC&isCreatedByMe={{isCreatedByMe}}&isModifiedByMe={{isModifiedByMe}}&scriptEngine={{scriptEngine}}&isValueNonNullable={{isValueNonNullable}}&includeArchived={{includeArchived}}
+GET {{base_url}}/rest/asset/v2/emailtemplate/filter?workspaceId={{workspaceId}}&folderId={{folderId}}&folderType=Folder&status={{status}}&pageIndex={{pageIndex}}&pageSize={{pageSize}}&createdAtEnd={{createdAtEnd}}&createdAtStart={{createdAtStart}}&modifiedAtStart={{modifiedAtStart}}&modifiedAtEnd={{modifiedAtEnd}}&name={{name}}&sortKey={{sortKey}}&sortOrder=ASC&isCreatedByMe={{isCreatedByMe}}&isModifiedByMe={{isModifiedByMe}}&scriptEngine={{scriptEngine}}&isValueNonNullable={{isValueNonNullable}}&includeArchived={{includeArchived}}
 x-app-type: marketo
 Accept: application/json
 ```
