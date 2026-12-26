@@ -46,7 +46,7 @@ Adobe publishes machine-readable specifications for the Marketo Engage APIs. Thi
 into four things, all from the same source:
 
 - **A documentation site** at [mkto-ref.harrisonjennings.au](https://mkto-ref.harrisonjennings.au/):
-  **388 operations** and **459 models**, with full-text search, a jump bar and an operation finder.
+  **388 operations** and **461 models**, with full-text search, a jump bar and an operation finder.
 - **A Request Builder** on every operation page: fill in a form drawn from the schema, get cURL,
   JavaScript and Python samples, and generate a mock response.
 - **A Postman collection** with one request for every operation, in [`postman/`](postman/).
@@ -59,12 +59,12 @@ This is a reference and tooling project, not an SDK.
 
 | API | Operations | Models | Description |
 |---|---:|---:|---|
-| [Asset API](reference/asset/README.md) | 220 | 255 | Emails, templates, forms, landing pages, programs, smart campaigns, smart lists, files, folders, snippets, tokens and other marketing assets |
-| [Core API](reference/core/README.md) | 147 | 175 | Leads, activities, campaigns, companies, custom objects, opportunities, lists, bulk operations and usage statistics |
+| [Asset API](reference/asset/README.md) | 220 | 256 | Emails, templates, forms, landing pages, programs, smart campaigns, smart lists, files, folders, snippets, tokens and other marketing assets |
+| [Core API](reference/core/README.md) | 147 | 176 | Leads, activities, campaigns, companies, custom objects, opportunities, lists, bulk operations and usage statistics |
 | [Data Ingestion API](reference/data-ingestion/README.md) | 7 | 15 | High-volume ingestion of persons, companies, custom objects, list memberships and program members |
 | [Identity API](reference/identity/README.md) | 2 | 2 | Authentication and access tokens |
 | [User Management API](reference/user-management/README.md) | 12 | 12 | Users, invitations, roles, workspaces and access assignments |
-| **Total** | **388** | **459** | |
+| **Total** | **388** | **461** | |
 
 ## The Request Builder
 
@@ -98,7 +98,7 @@ leaves the site.
 - **Full-text search:** [Pagefind](https://pagefind.app/) runs in the browser, with filters for kind, API
   and method. There's no search server.
 - **Operation finder:** a filterable list of all 388 operations, by name, path or method.
-- **Models list:** all 459, filtered by name, API, kind or first letter.
+- **Models list:** all 461, filtered by name, API, kind or first letter.
 
 ## How it's built
 
