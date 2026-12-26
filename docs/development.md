@@ -33,8 +33,8 @@ the specifications or the generator, then regenerate.
 
 | Command | What it does |
 |---|---|
-| `make reference` | Rebuilds `reference/` from `specs/`, without network access. Use it after changing the generator or a specification. |
-| `make specs-update` | Downloads Adobe's latest specifications from [AdobeDocs/marketo-apis](https://github.com/AdobeDocs/marketo-apis) into `specs/`, then rebuilds `reference/`. If any download fails, no specification is changed. |
+| `make reference` | Rebuilds `reference/` from `specs/`, without network access, and updates the README's counts. Use it after changing the generator or a specification. |
+| `make specs-update` | Downloads Adobe's latest specifications from [AdobeDocs/marketo-apis](https://github.com/AdobeDocs/marketo-apis) into `specs/`, then rebuilds `reference/` and updates the README's counts. If any download fails, no specification is changed. |
 | `make postman` | Rebuilds the Postman collection and environment template from `reference/`, without network access. |
 
 After regenerating:
@@ -44,9 +44,12 @@ After regenerating:
    does the same for the Postman collection.
 2. Run `make docs-ci`. The Request Builder tests use real operation files, so update them if Adobe renames or
    removes an operation they use.
-3. If the counts changed, update the README's opening section and API coverage table to match
-   `reference/README.md`.
-4. Commit `specs/`, `reference/` and `postman/` together. CI fails if they don't match.
+3. Commit `specs/`, `reference/`, `postman/` and `README.md` together. CI fails if they don't match.
+
+Both commands update the operation and model counts in the README from `reference/manifest.json`. If they
+can't, they print why and `make reference-check` fails until it's fixed. That happens when Adobe adds a
+specification, which needs a row with a description in the README's API coverage table, or when a sentence that
+holds a count is reworded, which needs `PROSE` in `scripts/update_readme_counts.py` updated to match.
 
 ## Keeping up with Adobe
 

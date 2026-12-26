@@ -11,8 +11,10 @@ help:
 	@echo "  check-prereqs    Check Python 3.10+ and Node.js 22.23+ are installed"
 	@echo "  setup            check-prereqs, then install the site's dependencies"
 	@echo "Generate the API reference"
-	@echo "  reference        Rebuild reference/ from the committed specifications in specs/"
-	@echo "  specs-update     Download Adobe's latest specifications into specs/ and rebuild reference/"
+	@echo "  reference        Rebuild reference/ from the committed specifications in specs/,"
+	@echo "                   and update the counts in README.md"
+	@echo "  specs-update     Download Adobe's latest specifications into specs/, rebuild reference/"
+	@echo "                   and update the counts in README.md"
 	@echo "  specs-summary    Summarise how reference/ differs from the last commit (BASE=<ref> to compare elsewhere)"
 	@echo "Postman collection"
 	@echo "  postman          Regenerate the Postman collection and environment template in postman/ from reference/"
@@ -25,7 +27,7 @@ help:
 	@echo "  web-dev          Run the site at http://127.0.0.1:4321/ with live reload"
 	@echo "  docs-test        Run Request Builder unit tests (no npm install needed)"
 	@echo "  scripts-test     Run Python unit tests for the repository scripts"
-	@echo "  reference-check  Verify reference/ matches the generator output for specs/"
+	@echo "  reference-check  Verify reference/ matches the generator output for specs/, and the README counts match it"
 	@echo "  docs-build       Build the site and validate the output"
 	@echo "  docs-e2e         Run the browser tests against the built site (needs Playwright's browsers)"
 	@echo "  docs-ci          Tests, reference and Postman checks, build and validation"
@@ -50,11 +52,20 @@ web-install:
 # Request Builder reads, so it must always be included.
 GENERATE := $(PYTHON) scripts/build_marketo_api_reference.py --output reference --clean --json-fragments
 
+# The README's operation and model counts come from reference/manifest.json.
+# If they can't be updated, for example because a new API has no row in the
+# README's table yet, the error is printed but the rebuild still succeeds, so
+# the weekly check still opens its pull request; reference-check then fails
+# until the README is fixed.
+README_COUNTS := $(PYTHON) scripts/update_readme_counts.py
+
 reference:
 	$(GENERATE) specs
+	-$(README_COUNTS)
 
 specs-update:
 	$(GENERATE) --download-adobe --overwrite-specs --specs-dir specs
+	-$(README_COUNTS)
 
 BASE ?= HEAD
 
@@ -111,6 +122,7 @@ reference-check:
 	status=$$?; rm -rf "$$tmp"; \
 	if [ $$status -ne 0 ]; then echo "reference/ is out of date: regenerate it from specs/." >&2; exit $$status; fi; \
 	echo "reference/ is up to date with specs/."
+	@$(README_COUNTS) --check
 
 docs-build:
 	cd web && $(NPM) run build
