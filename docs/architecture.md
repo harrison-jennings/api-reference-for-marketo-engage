@@ -7,6 +7,7 @@ each step can be reviewed, and CI checks that they match what the generators pro
 specs/                 Adobe's Swagger 2.0 and OpenAPI 3 files, unmodified
   ↓ scripts/build_marketo_api_reference.py
 reference/             Markdown, one JSON file per operation, manifest.json
+  ↓ scripts/update_readme_counts.py   (README.md's counts, from manifest.json)
   ↓ scripts/build_postman_collection.mjs
 postman/               collection and environment template
   ↓ web/scripts/prepare.mjs, astro build, pagefind
@@ -19,7 +20,8 @@ Cloudflare Workers     https://mkto-ref.harrisonjennings.au/
 
 `scripts/build_marketo_api_reference.py` uses only the Python standard library. It reads both
 specification formats, normalises them into one model, and writes the Markdown pages, the
-`*.operation.json` files and `reference/manifest.json`.
+`*.operation.json` files and `reference/manifest.json`. `scripts/update_readme_counts.py` then copies the
+operation and model counts from the manifest into the README, so they're never edited by hand.
 
 ## The Request Builder
 
@@ -59,8 +61,8 @@ never change a request.
 | Check | Where | What it catches |
 |---|---|---|
 | Builder unit tests | `web/tests/builder/` | Every operation loads, mocks and produces samples, and credentials only appear as placeholders |
-| Script tests | `scripts/tests/` | The generators and the change summaries |
-| `reference-check`, `postman-check` | `Makefile` | Generated files that don't match their source |
+| Script tests | `scripts/tests/` | The generators, the README counts and the change summaries |
+| `reference-check`, `postman-check` | `Makefile` | Generated files, and the README's counts, that don't match their source |
 | Postman runtime test | `scripts/postman-runtime/` | The collection, sent with Postman's own engine to a local server |
 | Site check | `web/scripts/check.mjs` | Missing pages, broken links, the disclaimer, CSP and `_headers`, secrets, Postman files, titles, canonicals, sitemap, Cloudflare's file limits |
 | Browser tests | `web/tests/e2e/` | Navigation, search, the builder and accessibility, in Chromium, Firefox and WebKit, served as Cloudflare serves the site |
@@ -104,5 +106,7 @@ Cloudflare settings that live outside the repository:
 
 `.github/workflows/adobe-spec-check.yml` downloads Adobe's specifications every week. Anything that runs
 third-party code does so with a read-only token, and the only job that can write runs no project code and
-only commits changes inside `specs/`, `reference/` and the two Postman files. If anything changed, it opens
-a draft pull request with a summary. A person has to mark it ready and merge it.
+only commits changes inside `specs/`, `reference/`, the two Postman files and `README.md`, where only the
+counts' digits may change. If anything changed, it opens a draft pull request with a summary. A person has to
+mark it ready and merge it. Each run that finds changes rebuilds the pull request's branch from `main`, so
+anything else pushed to it is replaced.
