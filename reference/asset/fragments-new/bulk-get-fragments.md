@@ -5,7 +5,7 @@
 **Tag:** Fragments (New)  
 **Operation ID:** `bulkGetUsingPOST_fragment`  
 
-Retrieves multiple fragments by their IDs in a single request; each asset is returned in full, including its content. Maximum 20 assets per request. Required Permissions: Read-Only Assets, Access Design Studio, Access Snippet.
+Retrieves multiple fragments by their IDs in a single request; each asset is returned in full, including its content. Maximum 20 assets per request. Required Permissions: Read-Only Assets or Read-Write Assets in the workspace of each fragment.
 
 ## Formats
 
@@ -14,17 +14,11 @@ Retrieves multiple fragments by their IDs in a single request; each asset is ret
 
 ## Request
 
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
-
 ### Header parameters
 
 | Name | Type | Required | Description | Constraints |
 |---|---|:---:|---|---|
-| `x-app-type` | string | Yes | Application type header |  |
+| `x-app-type` | string | Yes | Application type header | enum: marketo |
 
 ### Request body
 
@@ -51,8 +45,8 @@ bulkGetRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/fragment/bulk/get?access_token={{access_token}}
-x-app-type: {{x-app-type}}
+POST {{base_url}}/rest/asset/v2/fragment/bulk/get
+x-app-type: marketo
 Content-Type: application/json
 Accept: application/json
 

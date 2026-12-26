@@ -5,7 +5,7 @@
 **Tag:** Fragments (New)  
 **Operation ID:** `updateContentUsingPOST_fragment`  
 
-Updates an existing fragment. Required Permissions: Read-Write Assets, Access Design Studio, Edit Snippet.
+Updates an existing fragment. Required Permissions: Read-Write Assets in the fragment's workspace.
 
 ## Formats
 
@@ -19,12 +19,6 @@ Updates an existing fragment. Required Permissions: Read-Write Assets, Access De
 | Name | Type | Required | Description | Constraints |
 |---|---|:---:|---|---|
 | `id` | string | Yes | id |  |
-
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
 
 ### Header parameters
 
@@ -75,7 +69,7 @@ updateFragmentRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/fragment/{{id}}/update?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/fragment/{{id}}/update
 x-app-type: marketo
 Content-Type: application/json
 Accept: application/json

@@ -5,7 +5,7 @@
 **Tag:** Emails (New)  
 **Operation ID:** `createContentUsingPOST_email`  
 
-Creates a new email asset. Required Permissions: Read-Write Assets, Access Design Studio, Edit Email.
+Creates a new email asset. Required Permissions: Read-Write Assets in the destination workspace.
 
 ## Formats
 
@@ -13,12 +13,6 @@ Creates a new email asset. Required Permissions: Read-Write Assets, Access Desig
 - **Response:** `application/json`
 
 ## Request
-
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
 
 ### Header parameters
 
@@ -87,7 +81,7 @@ createEmailRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/email?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/email
 x-app-type: marketo
 Content-Type: application/json
 Accept: application/json

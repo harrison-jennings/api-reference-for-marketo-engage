@@ -33,7 +33,7 @@
           "Fragments (New)"
         ],
         "summary": "Delete Fragment",
-        "description": "Deletes a fragment by its ID. Required Permissions: Read-Write Assets, Access Design Studio, Delete Snippet.",
+        "description": "Deletes a fragment by its ID. Required Permissions: Read-Write Assets in the fragment's workspace.",
         "operationId": "deleteContentUsingPOST_fragment",
         "consumes": [
           "application/json"
@@ -42,13 +42,6 @@
           "application/json"
         ],
         "parameters": [
-          {
-            "name": "access_token",
-            "in": "query",
-            "description": "Token for Authorization",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "x-app-type",
             "in": "header",

@@ -16,7 +16,12 @@
   "assetId": "123",
   "newAsset": {
     "name": "Example name",
-    "description": "string"
+    "description": "string",
+    "appData": {
+      "folderId": "123",
+      "programId": "123",
+      "workspaceId": "123"
+    }
   }
 }
 ```

@@ -5,7 +5,7 @@
 **Tag:** Fragments (New)  
 **Operation ID:** `stateTransitionUsingPOST_fragment`  
 
-Performs a state transition on a fragment. Required Permissions: Read-Write Assets, Access Design Studio, Approve Snippet.
+Performs a state transition on a fragment. Required Permissions: Read-Write Assets in the fragment's workspace.
 
 ## Formats
 
@@ -13,12 +13,6 @@ Performs a state transition on a fragment. Required Permissions: Read-Write Asse
 - **Response:** `application/json`
 
 ## Request
-
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
 
 ### Header parameters
 
@@ -50,7 +44,7 @@ stateTransitionRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/fragment/state/transition?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/fragment/state/transition
 x-app-type: marketo
 Content-Type: application/json
 Accept: application/json

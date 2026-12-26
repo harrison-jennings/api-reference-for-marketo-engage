@@ -5,7 +5,7 @@
 **Tag:** Emails (New)  
 **Operation ID:** `updateContentUsingPOST_email`  
 
-Updates an existing email asset. Required Permissions: Read-Write Assets, Access Design Studio, Edit Email.
+Updates an existing email asset. Required Permissions: Read-Write Assets in the email's workspace.
 
 ## Formats
 
@@ -19,12 +19,6 @@ Updates an existing email asset. Required Permissions: Read-Write Assets, Access
 | Name | Type | Required | Description | Constraints |
 |---|---|:---:|---|---|
 | `id` | string | Yes | id |  |
-
-### Query parameters
-
-| Name | Type | Required | Description | Constraints |
-|---|---|:---:|---|---|
-| `access_token` | string | Yes | Token for Authorization |  |
 
 ### Header parameters
 
@@ -87,7 +81,7 @@ updateEmailRequest
 ### Example request
 
 ```http
-POST {{base_url}}/rest/asset/v2/email/{{id}}/update?access_token={{access_token}}
+POST {{base_url}}/rest/asset/v2/email/{{id}}/update
 x-app-type: marketo
 Content-Type: application/json
 Accept: application/json
