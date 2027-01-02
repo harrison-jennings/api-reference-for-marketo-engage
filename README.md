@@ -211,5 +211,5 @@ Use of the Marketo APIs themselves is subject to Adobe's
 The site uses the [Geist](https://vercel.com/font) fonts, under the SIL Open Font License, and the README's
 diagram uses logos from [Simple Icons](https://simpleicons.org/), under CC0.
 
-This project is © 2026 [Harrison Jennings](https://www.harrisonjennings.au/) and licensed under the
+This project is © 2026-present [Harrison Jennings](https://www.harrisonjennings.au/) and licensed under the
 [Apache License, Version 2.0](LICENSE).
