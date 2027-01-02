@@ -234,7 +234,7 @@ See the LICENSE file for licensing information.
 
 ## This project
 
-API Reference for Marketo Engage is © 2026 Harrison Jennings and licensed under the Apache License,
+API Reference for Marketo Engage is © 2026-present Harrison Jennings and licensed under the Apache License,
 Version 2.0. The source code is on GitHub at
 [harrison-jennings/api-reference-for-marketo-engage](https://github.com/harrison-jennings/api-reference-for-marketo-engage).
 
